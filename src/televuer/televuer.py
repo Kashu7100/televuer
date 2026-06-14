@@ -338,7 +338,11 @@ class TeleVuer:
                 ),
                 to="bgChildren",
             )
-        while True:
+        # Stop streaming once this session's websocket leaves the pool; otherwise
+        # the next session.upsert() asserts ("Websocket session is missing.") on a
+        # client disconnect/reconnect and the coroutine dies with an unretrieved
+        # exception (and the pass-through loop would sleep forever, leaking).
+        while session.CURRENT_WS_ID in session.vuer.ws:
             session.upsert(
                 [
                     ImageBackground(
@@ -394,7 +398,11 @@ class TeleVuer:
                 to="bgChildren",
             )
 
-        while True:
+        # Stop streaming once this session's websocket leaves the pool; otherwise
+        # the next session.upsert() asserts ("Websocket session is missing.") on a
+        # client disconnect/reconnect and the coroutine dies with an unretrieved
+        # exception (and the pass-through loop would sleep forever, leaking).
+        while session.CURRENT_WS_ID in session.vuer.ws:
             session.upsert(
                 [
                     ImageBackground(
@@ -434,7 +442,11 @@ class TeleVuer:
                 to="bgChildren",
             )
 
-        while True:
+        # Stop streaming once this session's websocket leaves the pool; otherwise
+        # the next session.upsert() asserts ("Websocket session is missing.") on a
+        # client disconnect/reconnect and the coroutine dies with an unretrieved
+        # exception (and the pass-through loop would sleep forever, leaking).
+        while session.CURRENT_WS_ID in session.vuer.ws:
             session.upsert(
                 WebRTCStereoVideoPlane(
                     src=self.webrtc_url,
@@ -471,7 +483,11 @@ class TeleVuer:
                 to="bgChildren",
             )
 
-        while True:
+        # Stop streaming once this session's websocket leaves the pool; otherwise
+        # the next session.upsert() asserts ("Websocket session is missing.") on a
+        # client disconnect/reconnect and the coroutine dies with an unretrieved
+        # exception (and the pass-through loop would sleep forever, leaking).
+        while session.CURRENT_WS_ID in session.vuer.ws:
             session.upsert(
                 WebRTCVideoPlane(
                     src=self.webrtc_url,
@@ -507,7 +523,11 @@ class TeleVuer:
                 ),
                 to="bgChildren",
             )
-        while True:
+        # Stop streaming once this session's websocket leaves the pool; otherwise
+        # the next session.upsert() asserts ("Websocket session is missing.") on a
+        # client disconnect/reconnect and the coroutine dies with an unretrieved
+        # exception (and the pass-through loop would sleep forever, leaking).
+        while session.CURRENT_WS_ID in session.vuer.ws:
             session.upsert(
                 [
                     ImageBackground(
@@ -563,7 +583,11 @@ class TeleVuer:
                 to="bgChildren",
             )
 
-        while True:
+        # Stop streaming once this session's websocket leaves the pool; otherwise
+        # the next session.upsert() asserts ("Websocket session is missing.") on a
+        # client disconnect/reconnect and the coroutine dies with an unretrieved
+        # exception (and the pass-through loop would sleep forever, leaking).
+        while session.CURRENT_WS_ID in session.vuer.ws:
             session.upsert(
                 [
                     ImageBackground(
@@ -603,7 +627,11 @@ class TeleVuer:
                 to="bgChildren",
             )
 
-        while True:
+        # Stop streaming once this session's websocket leaves the pool; otherwise
+        # the next session.upsert() asserts ("Websocket session is missing.") on a
+        # client disconnect/reconnect and the coroutine dies with an unretrieved
+        # exception (and the pass-through loop would sleep forever, leaking).
+        while session.CURRENT_WS_ID in session.vuer.ws:
             session.upsert(
                 WebRTCStereoVideoPlane(
                     src=self.webrtc_url,
@@ -640,7 +668,11 @@ class TeleVuer:
                 to="bgChildren",
             )
 
-        while True:
+        # Stop streaming once this session's websocket leaves the pool; otherwise
+        # the next session.upsert() asserts ("Websocket session is missing.") on a
+        # client disconnect/reconnect and the coroutine dies with an unretrieved
+        # exception (and the pass-through loop would sleep forever, leaking).
+        while session.CURRENT_WS_ID in session.vuer.ws:
             session.upsert(
                 WebRTCVideoPlane(
                     src=self.webrtc_url,
@@ -677,7 +709,11 @@ class TeleVuer:
                 to="bgChildren",
             )
 
-        while True:
+        # Stop streaming once this session's websocket leaves the pool; otherwise
+        # the next session.upsert() asserts ("Websocket session is missing.") on a
+        # client disconnect/reconnect and the coroutine dies with an unretrieved
+        # exception (and the pass-through loop would sleep forever, leaking).
+        while session.CURRENT_WS_ID in session.vuer.ws:
             await asyncio.sleep(1.0 / self.display_fps)
 
     # ==================== common data ====================
